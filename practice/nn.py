@@ -5,7 +5,7 @@ from torch import nn
 from torch.nn import Conv2d, MaxPool2d, Linear
 from torch.utils.tensorboard import SummaryWriter
 
-test_set=torchvision.datasets.CIFAR10("../official_dataset", train=False, transform=torchvision.transforms.ToTensor())
+test_set=torchvision.datasets.CIFAR10("../dataset", train=False, transform=torchvision.transforms.ToTensor())
 test_loader=DataLoader(dataset=test_set,batch_size=64,drop_last=True)
 
 class MyModel_conv2d(nn.Module):

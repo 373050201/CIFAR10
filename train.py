@@ -15,7 +15,7 @@ train_val_transforms=transforms.Compose([
     transforms.Normalize((0.4912,0.4820,0.4464),(0.2471,0.2436,0.2617))#使用Calculate.py算出的mean和std
 ])
 
-train_val_data=torchvision.datasets.CIFAR10(root="official_dataset",train=True,transform=train_val_transforms)
+train_val_data=torchvision.datasets.CIFAR10(root="dataset",train=True,transform=train_val_transforms)
 train_size=int(0.9*len(train_val_data))
 val_size=len(train_val_data)-train_size
 train_data,val_data=random_split(train_val_data,[train_size,val_size],torch.Generator().manual_seed(42))

@@ -5,8 +5,8 @@ import torchvision
 
 
 trans_toTensor=torchvision.transforms.ToTensor()#下载官方CIFAR10数据集
-#train_set=torchvision.datasets.CIFAR10("./official_dataset",train=True,transform=trans_toTensor)
-test_set=torchvision.datasets.CIFAR10("../official_dataset", train=False, transform=trans_toTensor)#牌
+#train_set=torchvision.datasets.CIFAR10("./dataset",train=True,transform=trans_toTensor)
+test_set=torchvision.datasets.CIFAR10("../dataset", train=False, transform=trans_toTensor)#牌
 
 test_loader=DataLoader(dataset=test_set,batch_size=64)#如何抽牌
 

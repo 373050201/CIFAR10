@@ -12,7 +12,7 @@ test_transforms=transforms.Compose([
     transforms.Normalize((0.4912,0.4820,0.4464),(0.2471,0.2436,0.2617))
 ])
 
-test_data=torchvision.datasets.CIFAR10("official_dataset",train=False,transform=test_transforms)
+test_data=torchvision.datasets.CIFAR10("dataset", train=False, transform=test_transforms)
 test_dataloader=DataLoader(test_data,64,drop_last=True,shuffle=True)
 
 myModel=MyModel()

@@ -4,7 +4,7 @@ from torch.utils.data import DataLoader
 
 
 
-train_data=torchvision.datasets.CIFAR10("official_dataset",train=True,transform=torchvision.transforms.ToTensor())
+train_data=torchvision.datasets.CIFAR10("dataset", train=True, transform=torchvision.transforms.ToTensor())
 train_dataloader=DataLoader(train_data,64,drop_last=True)
 
 

@@ -6,7 +6,7 @@ from torch.utils.data import DataLoader
 
 
 
-test_set=torchvision.datasets.CIFAR10("../official_dataset", train=False, transform=torchvision.transforms.ToTensor())
+test_set=torchvision.datasets.CIFAR10("../dataset", train=False, transform=torchvision.transforms.ToTensor())
 test_loader=DataLoader(dataset=test_set,batch_size=1,drop_last=True)
 
 class MyModel(nn.Module):
