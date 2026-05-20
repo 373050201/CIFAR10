@@ -1,9 +1,9 @@
-import cv2
 import torch
 import torchvision
 from torch.utils.data import DataLoader
 from torchvision.transforms import transforms
 from model import MyModel
+import matplotlib.pyplot as plt
 
 
 
@@ -43,7 +43,8 @@ for item in test_dataloader:
         img_resize = resize(img)
         img_resize_HWC=img_resize.permute(1,2,0)#将tensor的CHW转化为HWC
         img_np=img_resize_HWC.numpy()#tensor转化为np
-        cv2.imshow("img_np_resize",img_np)
+        plt.imshow(img_np)
+        plt.axis("off")
 
         print("目标值为{}".format(target))#0-飞机，1-手机，2-鸟，3-猫，4-鹿，5-狗，6-蛙，7-马，8-船，9-卡车
         img=img.unsqueeze(0)#在开头加一个长度为1的维度，代表图片数量，符合输入
@@ -51,6 +52,7 @@ for item in test_dataloader:
         output=myModel(img)#同样方法计算预测值
         predict=output.argmax(1).item()
         print("预测值为{}\n".format(predict))
-        cv2.waitKey(0)
+        plt.show()
+
     if count==show_nums:
         break
