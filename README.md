@@ -34,4 +34,4 @@
 
 ### ——预测示例——
 
-![](.\README_imgs\2.png)
+![](./README_imgs/2.png)
